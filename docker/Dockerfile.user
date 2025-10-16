@@ -14,6 +14,16 @@ ARG USERNAME=admin
 ARG USER_UID=1000
 ARG USER_GID=1000
 
+# depracated repo
+RUN sed -i '/isaac.download.nvidia.com/d' /etc/apt/sources.list && \
+    apt-key del F42ED6FBAB17C654 2>/dev/null || true && \
+    mkdir -p /usr/share/keyrings && \
+    curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key \
+      | tee /usr/share/keyrings/ros-archive-keyring.gpg > /dev/null && \
+    apt-key del 16FAAD7AF99A65E2 2>/dev/null || true && \
+    curl -sSL https://apt.kitware.com/keys/kitware-archive-latest.asc \
+      | gpg --dearmor - | tee /usr/share/keyrings/kitware-archive-keyring.gpg > /dev/null
+
 # Install prerequisites
 RUN apt-get update && apt-get install -y \
         sudo \
